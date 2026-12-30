@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Adu Barisan",
   "short_name": "Adu Barisan",
-  "description": "Game auto chess bertema Nusantara. Main sendiri, duel 1 vs 1, atau bareng 8 orang.",
+  "description": "Game auto chess bertema Nusantara. Main sendiri atau bareng sampai 8 orang.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",

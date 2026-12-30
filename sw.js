@@ -9,3 +9,5 @@ self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method
     e.respondWith((async()=>{const old=await caches.match(HOME);if(!old)return net;const slow=new Promise(r=>setTimeout(()=>r(old),5000));return Promise.race([net.catch(()=>old),slow])})());return}
   const font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if(font||u.href.startsWith(self.registration.scope))e.respondWith((async()=>{const c=await caches.open(C),old=await c.match(q),net=fetch(q).then(r=>{if(r.ok||r.type=='opaque')c.put(q,r.clone());return r});if(old){net.catch(()=>{});return old}return net})())});
+/* notifikasi ditap: buka lagi game yang udah jalan, atau mulai baru */
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const c=L.find(c=>c.url.startsWith(self.registration.scope));return c?c.focus():self.clients.openWindow(HOME)}))});
